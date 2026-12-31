@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/SoferAi/soferai-py/compare/v2.0.0...v2.1.0) (2026-12-31)
+
+
+### Features
+
+* **api:** regenerate Python SDK ([#811](https://github.com/SoferAi/soferai-py/issues/811)) ([559e7fd](https://github.com/SoferAi/soferai-py/commit/559e7fd8b8e1008059d12ecd159a933a6c693689))
+
 ## [2.0.0](https://github.com/SoferAi/soferai-py/compare/v1.2.0...v2.0.0) (2026-11-12)
 
 
