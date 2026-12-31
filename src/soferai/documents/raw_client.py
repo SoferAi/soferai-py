@@ -112,7 +112,16 @@ class RawDocumentsClient:
             if _response.status_code == 404:
                 raise FolderNotFound(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -184,7 +193,16 @@ class RawDocumentsClient:
             if _response.status_code == 400:
                 raise InvalidCursor(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -229,7 +247,16 @@ class RawDocumentsClient:
             if _response.status_code == 404:
                 raise DocumentNotFound(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -297,7 +324,16 @@ class RawDocumentsClient:
             if _response.status_code == 400:
                 raise InvalidDocument(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -386,7 +422,16 @@ class RawDocumentsClient:
             if _response.status_code == 402:
                 raise InsufficientApiBalance(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -403,6 +448,7 @@ class RawDocumentsClient:
         """
         Get the translation for a target language and style, including current status,
         remaining billable words, estimated API cost, and translated content.
+        A user API key can read translations only for documents that its user owns.
 
         The service rebuilds the document's current paragraphs or pages and compares
         their hashes with the hashes stored during translation. Changed source content
@@ -451,7 +497,16 @@ class RawDocumentsClient:
             if _response.status_code == 404:
                 raise DocumentNotFound(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -540,7 +595,16 @@ class AsyncRawDocumentsClient:
             if _response.status_code == 404:
                 raise FolderNotFound(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -612,7 +676,16 @@ class AsyncRawDocumentsClient:
             if _response.status_code == 400:
                 raise InvalidCursor(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -657,7 +730,16 @@ class AsyncRawDocumentsClient:
             if _response.status_code == 404:
                 raise DocumentNotFound(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -725,7 +807,16 @@ class AsyncRawDocumentsClient:
             if _response.status_code == 400:
                 raise InvalidDocument(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -814,7 +905,16 @@ class AsyncRawDocumentsClient:
             if _response.status_code == 402:
                 raise InsufficientApiBalance(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -831,6 +931,7 @@ class AsyncRawDocumentsClient:
         """
         Get the translation for a target language and style, including current status,
         remaining billable words, estimated API cost, and translated content.
+        A user API key can read translations only for documents that its user owns.
 
         The service rebuilds the document's current paragraphs or pages and compares
         their hashes with the hashes stored during translation. Changed source content
@@ -879,7 +980,16 @@ class AsyncRawDocumentsClient:
             if _response.status_code == 404:
                 raise DocumentNotFound(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)

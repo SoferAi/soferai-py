@@ -17,4 +17,9 @@ class SearchKnowledgeBaseChunksRequest(UniversalBaseModel):
     Maximum passages to return; an integer from 1 to 50. Defaults to 10 when omitted or null.
     """
 
+    filter_sources: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Keep only passages that directly help answer the query. Defaults to false when omitted or null.
+    """
+
     model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

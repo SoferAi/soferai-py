@@ -70,7 +70,16 @@ class RawMaishivClient:
             if _response.status_code == 401:
                 raise AuthenticationError(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -109,19 +118,35 @@ class RawMaishivClient:
             if _response.status_code == 401:
                 raise AuthenticationError(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def search_knowledge_base_chunks(
-        self, *, query: str, n: typing.Optional[int] = OMIT, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        query: str,
+        n: typing.Optional[int] = OMIT,
+        filter_sources: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.List[KnowledgeBaseSearchChunk]]:
         """
         Retrieve up to n passages from the authenticated user's Maishiv knowledge base,
         without generating an answer. Only owned documents are returned. Times are
         nullable seconds and are provided only for a unique, reliable audio alignment.
+        Set filter_sources to true to apply an AI relevance check to the retrieved
+        passages. Fewer than n passages may qualify, including zero.
         Each completed search costs $0.01 from the user's prepaid API balance,
         regardless of n or the number of matches. Zero-match searches are billable.
         Invalid requests, missing knowledge bases, and failed searches are not charged.
@@ -134,6 +159,9 @@ class RawMaishivClient:
 
         n : typing.Optional[int]
             Maximum passages to return; an integer from 1 to 50. Defaults to 10 when omitted or null.
+
+        filter_sources : typing.Optional[bool]
+            Keep only passages that directly help answer the query. Defaults to false when omitted or null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -148,6 +176,7 @@ class RawMaishivClient:
             json={
                 "query": query,
                 "n": n,
+                "filter_sources": filter_sources,
             },
             request_options=request_options,
             omit=OMIT,
@@ -165,7 +194,16 @@ class RawMaishivClient:
             if _response.status_code == 401:
                 raise AuthenticationError(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 400:
                 raise InvalidKnowledgeBaseSearch(
                     headers=dict(_response.headers),
@@ -262,7 +300,16 @@ class RawMaishivClient:
             if _response.status_code == 401:
                 raise AuthenticationError(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -315,7 +362,16 @@ class AsyncRawMaishivClient:
             if _response.status_code == 401:
                 raise AuthenticationError(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -354,19 +410,35 @@ class AsyncRawMaishivClient:
             if _response.status_code == 401:
                 raise AuthenticationError(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def search_knowledge_base_chunks(
-        self, *, query: str, n: typing.Optional[int] = OMIT, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        query: str,
+        n: typing.Optional[int] = OMIT,
+        filter_sources: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.List[KnowledgeBaseSearchChunk]]:
         """
         Retrieve up to n passages from the authenticated user's Maishiv knowledge base,
         without generating an answer. Only owned documents are returned. Times are
         nullable seconds and are provided only for a unique, reliable audio alignment.
+        Set filter_sources to true to apply an AI relevance check to the retrieved
+        passages. Fewer than n passages may qualify, including zero.
         Each completed search costs $0.01 from the user's prepaid API balance,
         regardless of n or the number of matches. Zero-match searches are billable.
         Invalid requests, missing knowledge bases, and failed searches are not charged.
@@ -379,6 +451,9 @@ class AsyncRawMaishivClient:
 
         n : typing.Optional[int]
             Maximum passages to return; an integer from 1 to 50. Defaults to 10 when omitted or null.
+
+        filter_sources : typing.Optional[bool]
+            Keep only passages that directly help answer the query. Defaults to false when omitted or null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -393,6 +468,7 @@ class AsyncRawMaishivClient:
             json={
                 "query": query,
                 "n": n,
+                "filter_sources": filter_sources,
             },
             request_options=request_options,
             omit=OMIT,
@@ -410,7 +486,16 @@ class AsyncRawMaishivClient:
             if _response.status_code == 401:
                 raise AuthenticationError(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 400:
                 raise InvalidKnowledgeBaseSearch(
                     headers=dict(_response.headers),
@@ -507,7 +592,16 @@ class AsyncRawMaishivClient:
             if _response.status_code == 401:
                 raise AuthenticationError(headers=dict(_response.headers))
             if _response.status_code == 429:
-                raise RateLimitError(headers=dict(_response.headers))
+                raise RateLimitError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        str,
+                        parse_obj_as(
+                            type_=str,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)

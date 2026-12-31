@@ -11,11 +11,6 @@ from .transliteration_style import TransliterationStyle
 
 
 class BatchTranscriptionRequestInfo(UniversalBaseModel):
-    transliteration_style: typing.Optional[TransliterationStyle] = pydantic.Field(default=None)
-    """
-    Pronunciation used for Hebrew and Aramaic transliteration across this batch. Omit to use the saved account preference, or Sephardi when no preference is saved. Applies when the primary language is English and Hebrew words are transliterated.
-    """
-
     model: typing.Optional[str] = pydantic.Field(default=None)
     """
     Model to be used for the transcription. Default is "v1".
@@ -48,14 +43,35 @@ class BatchTranscriptionRequestInfo(UniversalBaseModel):
     """
     Relevant only when `primary_language` is `en`. This setting controls how Hebrew,
     Yiddish, and Aramaic speech is rendered across the batch.
-    - Omit it or specify `["hybrid"]` (the default) to transliterate phrases of three
-      words or fewer in italicized English letters and write longer phrases in Hebrew letters.
+    - Omit it or specify `["hybrid"]` (the default) to mix the two based on
+      familiarity, meaning, and context. Familiar yeshivish vocabulary (in italics) and
+      names, named works, and holidays (in plain type) are written in English letters.
+      Hebrew quotations, full Hebrew clauses, less familiar expressions, and citation
+      locators are written in Hebrew letters.
     - Specify `["he"]` to write all such speech in Hebrew letters.
     - Specify `["en"]` to transliterate all such speech into italicized English letters.
     - Specify `["en", "he"]` to provide every Hebrew word in both formats, with the
       transliteration in `<i>` tags.
     - When the primary language is not English, omit this field or specify `["he"]`;
       `["he"]` is the only supported format.
+    Use `transliteration_style` to choose Sephardi or Ashkenazi pronunciation for the
+    words written in English letters.
+    """
+
+    transliteration_style: typing.Optional[TransliterationStyle] = pydantic.Field(default=None)
+    """
+    Pronunciation for Hebrew and Aramaic words written in English letters across the batch:
+    `sephardi` (e.g. Shabbat, mitzvot) or `ashkenazi` (e.g. Shabbos, mitzvos).
+    Omit it to use the account's saved preference, or Sephardi when none is saved.
+    
+    It applies only when `primary_language` is `en` and `hebrew_word_format` produces
+    English-letter words:
+    - `["hybrid"]` (the default): applies to the words written in English letters.
+      Text kept in Hebrew letters is unaffected.
+    - `["en"]`: applies to every Hebrew, Yiddish, and Aramaic word.
+    - `["en", "he"]`: applies to the English-letter half of each pair.
+    - `["he"]`, or any primary language other than English: ignored, since nothing is
+      written in English letters.
     """
 
     num_speakers: typing.Optional[int] = pydantic.Field(default=None)
