@@ -46,11 +46,13 @@ class TranscriptionInfo(UniversalBaseModel):
     hebrew_word_format: typing.Optional[typing.List[LettersLanguage]] = pydantic.Field(default=None)
     """
     Indicates how Hebrew words are transcribed in the response when the primary language is English.
-    - `hybrid` uses italicized English transliteration for short phrases and Hebrew letters for longer phrases.
+    - `hybrid` chooses by familiarity, meaning, and context. Familiar yeshivish vocabulary (in italics) and names,
+      named works, and holidays (in plain type) are in English letters. Hebrew quotations, full Hebrew clauses,
+      less familiar expressions, and citation locators are in Hebrew letters.
     - Hebrew words are in Hebrew letters if "he" is specified.
     - Hebrew words are transliterated into English letters if "en" is specified.
     - If both "he" and "en" are specified, both versions are provided back-to-back for each Hebrew word.
-    Transliterated Hebrew words are surrounded by <i> tags in the response text.
+    Transliterated Hebrew words are surrounded by <i> tags in the response text, except names, named works, and holidays in `hybrid`.
     This is null when no Hebrew-word format has been configured for the upload.
     """
 

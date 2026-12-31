@@ -33,16 +33,18 @@ class RawOcrClient:
     def create_ocr_document(
         self,
         *,
-        file: str,
-        file_name: str,
-        content_type: str,
         mode: typing.Optional[OcrMode] = OMIT,
         title: typing.Optional[str] = OMIT,
         folder_id: typing.Optional[uuid.UUID] = OMIT,
+        file: typing.Optional[str] = OMIT,
+        file_url: typing.Optional[str] = OMIT,
+        file_name: typing.Optional[str] = OMIT,
+        content_type: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[OcrDocumentResponse]:
         """
-        Upload a base64-encoded PDF or image and start OCR. The returned `document_id`
+        Upload a base64-encoded PDF or image, or give a public HTTPS `file_url`, and start OCR.
+        Send exactly one of `file` or `file_url`. The returned `document_id`
         is the only public identifier: it works with this OCR endpoint and every
         `/documents/{document_id}` endpoint.
 
@@ -56,15 +58,6 @@ class RawOcrClient:
 
         Parameters
         ----------
-        file : str
-            Base64-encoded PDF or image bytes.
-
-        file_name : str
-            Original file name including extension.
-
-        content_type : str
-            Supported MIME type (application/pdf, image/bmp, image/gif, image/jpeg, image/png, image/tiff, or image/webp). Images count as one page; encrypted PDFs are unsupported.
-
         mode : typing.Optional[OcrMode]
             OCR type. Defaults to standard ($0.025/page). Enhanced costs $0.125/page; Handwriting costs $0.25/page and does not include image-to-text highlighting. Only successfully extracted pages are charged.
 
@@ -73,6 +66,18 @@ class RawOcrClient:
 
         folder_id : typing.Optional[uuid.UUID]
             Optional owned document folder. Null or omitted creates the OCR document at root.
+
+        file : typing.Optional[str]
+            Base64-encoded PDF or image bytes. Send this or `file_url`, not both.
+
+        file_url : typing.Optional[str]
+            Public HTTPS link that downloads a PDF or image directly (not a share or preview page). Send this or `file`, not both. The content type is detected from the downloaded bytes.
+
+        file_name : typing.Optional[str]
+            Original file name including extension. Required with `file`; with `file_url` it defaults to the link's file name.
+
+        content_type : typing.Optional[str]
+            Supported MIME type (application/pdf, image/bmp, image/gif, image/jpeg, image/png, image/tiff, or image/webp). Required with `file`; ignored with `file_url`. Images count as one page; encrypted PDFs are unsupported.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -89,6 +94,7 @@ class RawOcrClient:
                 "title": title,
                 "folder_id": folder_id,
                 "file": file,
+                "file_url": file_url,
                 "file_name": file_name,
                 "content_type": content_type,
             },
@@ -172,16 +178,18 @@ class AsyncRawOcrClient:
     async def create_ocr_document(
         self,
         *,
-        file: str,
-        file_name: str,
-        content_type: str,
         mode: typing.Optional[OcrMode] = OMIT,
         title: typing.Optional[str] = OMIT,
         folder_id: typing.Optional[uuid.UUID] = OMIT,
+        file: typing.Optional[str] = OMIT,
+        file_url: typing.Optional[str] = OMIT,
+        file_name: typing.Optional[str] = OMIT,
+        content_type: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[OcrDocumentResponse]:
         """
-        Upload a base64-encoded PDF or image and start OCR. The returned `document_id`
+        Upload a base64-encoded PDF or image, or give a public HTTPS `file_url`, and start OCR.
+        Send exactly one of `file` or `file_url`. The returned `document_id`
         is the only public identifier: it works with this OCR endpoint and every
         `/documents/{document_id}` endpoint.
 
@@ -195,15 +203,6 @@ class AsyncRawOcrClient:
 
         Parameters
         ----------
-        file : str
-            Base64-encoded PDF or image bytes.
-
-        file_name : str
-            Original file name including extension.
-
-        content_type : str
-            Supported MIME type (application/pdf, image/bmp, image/gif, image/jpeg, image/png, image/tiff, or image/webp). Images count as one page; encrypted PDFs are unsupported.
-
         mode : typing.Optional[OcrMode]
             OCR type. Defaults to standard ($0.025/page). Enhanced costs $0.125/page; Handwriting costs $0.25/page and does not include image-to-text highlighting. Only successfully extracted pages are charged.
 
@@ -212,6 +211,18 @@ class AsyncRawOcrClient:
 
         folder_id : typing.Optional[uuid.UUID]
             Optional owned document folder. Null or omitted creates the OCR document at root.
+
+        file : typing.Optional[str]
+            Base64-encoded PDF or image bytes. Send this or `file_url`, not both.
+
+        file_url : typing.Optional[str]
+            Public HTTPS link that downloads a PDF or image directly (not a share or preview page). Send this or `file`, not both. The content type is detected from the downloaded bytes.
+
+        file_name : typing.Optional[str]
+            Original file name including extension. Required with `file`; with `file_url` it defaults to the link's file name.
+
+        content_type : typing.Optional[str]
+            Supported MIME type (application/pdf, image/bmp, image/gif, image/jpeg, image/png, image/tiff, or image/webp). Required with `file`; ignored with `file_url`. Images count as one page; encrypted PDFs are unsupported.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -228,6 +239,7 @@ class AsyncRawOcrClient:
                 "title": title,
                 "folder_id": folder_id,
                 "file": file,
+                "file_url": file_url,
                 "file_name": file_name,
                 "content_type": content_type,
             },

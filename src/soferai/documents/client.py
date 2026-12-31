@@ -333,6 +333,7 @@ class DocumentsClient:
         """
         Get the translation for a target language and style, including current status,
         remaining billable words, estimated API cost, and translated content.
+        A user API key can read translations only for documents that its user owns.
 
         The service rebuilds the document's current paragraphs or pages and compares
         their hashes with the hashes stored during translation. Changed source content
@@ -732,6 +733,7 @@ class AsyncDocumentsClient:
         """
         Get the translation for a target language and style, including current status,
         remaining billable words, estimated API cost, and translated content.
+        A user API key can read translations only for documents that its user owns.
 
         The service rebuilds the document's current paragraphs or pages and compares
         their hashes with the hashes stored during translation. Changed source content

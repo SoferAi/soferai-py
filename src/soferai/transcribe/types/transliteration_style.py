@@ -2,4 +2,4 @@
 
 import typing
 
-TransliterationStyle = typing.Union[typing.Literal["sefardi", "ashkenazi"], typing.Any]
+TransliterationStyle = typing.Union[typing.Literal["sephardi", "ashkenazi"], typing.Any]

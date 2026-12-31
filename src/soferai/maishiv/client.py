@@ -88,12 +88,19 @@ class MaishivClient:
         return _response.data
 
     def search_knowledge_base_chunks(
-        self, *, query: str, n: typing.Optional[int] = OMIT, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        query: str,
+        n: typing.Optional[int] = OMIT,
+        filter_sources: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.List[KnowledgeBaseSearchChunk]:
         """
         Retrieve up to n passages from the authenticated user's Maishiv knowledge base,
         without generating an answer. Only owned documents are returned. Times are
         nullable seconds and are provided only for a unique, reliable audio alignment.
+        Set filter_sources to true to apply an AI relevance check to the retrieved
+        passages. Fewer than n passages may qualify, including zero.
         Each completed search costs $0.01 from the user's prepaid API balance,
         regardless of n or the number of matches. Zero-match searches are billable.
         Invalid requests, missing knowledge bases, and failed searches are not charged.
@@ -106,6 +113,9 @@ class MaishivClient:
 
         n : typing.Optional[int]
             Maximum passages to return; an integer from 1 to 50. Defaults to 10 when omitted or null.
+
+        filter_sources : typing.Optional[bool]
+            Keep only passages that directly help answer the query. Defaults to false when omitted or null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -125,7 +135,9 @@ class MaishivClient:
             query="query",
         )
         """
-        _response = self._raw_client.search_knowledge_base_chunks(query=query, n=n, request_options=request_options)
+        _response = self._raw_client.search_knowledge_base_chunks(
+            query=query, n=n, filter_sources=filter_sources, request_options=request_options
+        )
         return _response.data
 
     def remove_from_knowledge_base(
@@ -256,12 +268,19 @@ class AsyncMaishivClient:
         return _response.data
 
     async def search_knowledge_base_chunks(
-        self, *, query: str, n: typing.Optional[int] = OMIT, request_options: typing.Optional[RequestOptions] = None
+        self,
+        *,
+        query: str,
+        n: typing.Optional[int] = OMIT,
+        filter_sources: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.List[KnowledgeBaseSearchChunk]:
         """
         Retrieve up to n passages from the authenticated user's Maishiv knowledge base,
         without generating an answer. Only owned documents are returned. Times are
         nullable seconds and are provided only for a unique, reliable audio alignment.
+        Set filter_sources to true to apply an AI relevance check to the retrieved
+        passages. Fewer than n passages may qualify, including zero.
         Each completed search costs $0.01 from the user's prepaid API balance,
         regardless of n or the number of matches. Zero-match searches are billable.
         Invalid requests, missing knowledge bases, and failed searches are not charged.
@@ -274,6 +293,9 @@ class AsyncMaishivClient:
 
         n : typing.Optional[int]
             Maximum passages to return; an integer from 1 to 50. Defaults to 10 when omitted or null.
+
+        filter_sources : typing.Optional[bool]
+            Keep only passages that directly help answer the query. Defaults to false when omitted or null.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -302,7 +324,7 @@ class AsyncMaishivClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.search_knowledge_base_chunks(
-            query=query, n=n, request_options=request_options
+            query=query, n=n, filter_sources=filter_sources, request_options=request_options
         )
         return _response.data
 

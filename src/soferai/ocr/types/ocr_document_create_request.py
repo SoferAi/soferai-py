@@ -24,19 +24,24 @@ class OcrDocumentCreateRequest(UniversalBaseModel):
     Optional owned document folder. Null or omitted creates the OCR document at root.
     """
 
-    file: str = pydantic.Field()
+    file: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Base64-encoded PDF or image bytes.
-    """
-
-    file_name: str = pydantic.Field()
-    """
-    Original file name including extension.
+    Base64-encoded PDF or image bytes. Send this or `file_url`, not both.
     """
 
-    content_type: str = pydantic.Field()
+    file_url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Supported MIME type (application/pdf, image/bmp, image/gif, image/jpeg, image/png, image/tiff, or image/webp). Images count as one page; encrypted PDFs are unsupported.
+    Public HTTPS link that downloads a PDF or image directly (not a share or preview page). Send this or `file`, not both. The content type is detected from the downloaded bytes.
+    """
+
+    file_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Original file name including extension. Required with `file`; with `file_url` it defaults to the link's file name.
+    """
+
+    content_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Supported MIME type (application/pdf, image/bmp, image/gif, image/jpeg, image/png, image/tiff, or image/webp). Required with `file`; ignored with `file_url`. Images count as one page; encrypted PDFs are unsupported.
     """
 
     model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
