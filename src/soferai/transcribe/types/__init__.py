@@ -29,6 +29,9 @@ if typing.TYPE_CHECKING:
     from .list_batch_file_batches_response import ListBatchFileBatchesResponse
     from .list_batch_files_response import ListBatchFilesResponse
     from .processing_mode import ProcessingMode
+    from .sefer_edition import SeferEdition
+    from .sefer_line import SeferLine
+    from .sefer_phrase import SeferPhrase
     from .status import Status
     from .timestamp import Timestamp
     from .transcription import Transcription
@@ -36,6 +39,9 @@ if typing.TYPE_CHECKING:
     from .transcription_info import TranscriptionInfo
     from .transcription_request import TranscriptionRequest
     from .transcription_request_info import TranscriptionRequestInfo
+    from .transcription_sefer import TranscriptionSefer
+    from .transcription_sefer_reason import TranscriptionSeferReason
+    from .transcription_sefer_status import TranscriptionSeferStatus
     from .transcription_summary import TranscriptionSummary
     from .transcription_timestamp import TranscriptionTimestamp
     from .transliteration_style import TransliterationStyle
@@ -63,6 +69,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListBatchFileBatchesResponse": ".list_batch_file_batches_response",
     "ListBatchFilesResponse": ".list_batch_files_response",
     "ProcessingMode": ".processing_mode",
+    "SeferEdition": ".sefer_edition",
+    "SeferLine": ".sefer_line",
+    "SeferPhrase": ".sefer_phrase",
     "Status": ".status",
     "Timestamp": ".timestamp",
     "Transcription": ".transcription",
@@ -70,6 +79,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TranscriptionInfo": ".transcription_info",
     "TranscriptionRequest": ".transcription_request",
     "TranscriptionRequestInfo": ".transcription_request_info",
+    "TranscriptionSefer": ".transcription_sefer",
+    "TranscriptionSeferReason": ".transcription_sefer_reason",
+    "TranscriptionSeferStatus": ".transcription_sefer_status",
     "TranscriptionSummary": ".transcription_summary",
     "TranscriptionTimestamp": ".transcription_timestamp",
     "TransliterationStyle": ".transliteration_style",
@@ -121,6 +133,9 @@ __all__ = [
     "ListBatchFileBatchesResponse",
     "ListBatchFilesResponse",
     "ProcessingMode",
+    "SeferEdition",
+    "SeferLine",
+    "SeferPhrase",
     "Status",
     "Timestamp",
     "Transcription",
@@ -128,6 +143,9 @@ __all__ = [
     "TranscriptionInfo",
     "TranscriptionRequest",
     "TranscriptionRequestInfo",
+    "TranscriptionSefer",
+    "TranscriptionSeferReason",
+    "TranscriptionSeferStatus",
     "TranscriptionSummary",
     "TranscriptionTimestamp",
     "TransliterationStyle",
