@@ -10,6 +10,7 @@ from .types.transcription import Transcription
 from .types.transcription_id import TranscriptionId
 from .types.transcription_info import TranscriptionInfo
 from .types.transcription_request_info import TranscriptionRequestInfo
+from .types.transcription_sefer import TranscriptionSefer
 from .types.transcription_summary import TranscriptionSummary
 
 # this is used as the default value for optional parameters
@@ -207,6 +208,48 @@ class TranscribeClient:
         _response = self._raw_client.get_transcription(
             transcription_id, filter_hebrew_word_format=filter_hebrew_word_format, request_options=request_options
         )
+        return _response.data
+
+    def get_transcription_sefer(
+        self, transcription_id: uuid.UUID, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> TranscriptionSefer:
+        """
+        When a shiur is learned inside a sefer, get the text it goes through, matched to the transcript and the
+        recording. Every line has its Sefaria reference, and `edition` gives the license of the text.
+
+        Matching starts by itself when a transcription completes, usually takes a few minutes or less, and is included
+        in the price of the transcription. Poll while `status` is `processing`. If a completed transcription was
+        never checked, this request starts the check. See [Match a shiur to its sefer](/sefer-matching) for
+        licenses and limits.
+
+        Parameters
+        ----------
+        transcription_id : uuid.UUID
+            ID of the transcription. Use the ID returned from the Create Transcription endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TranscriptionSefer
+
+        Examples
+        --------
+        import uuid
+
+        from soferai import SoferAI
+
+        client = SoferAI(
+            api_key="YOUR_API_KEY",
+        )
+        client.transcribe.get_transcription_sefer(
+            transcription_id=uuid.UUID(
+                "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+            ),
+        )
+        """
+        _response = self._raw_client.get_transcription_sefer(transcription_id, request_options=request_options)
         return _response.data
 
     def list_transcriptions(
@@ -450,6 +493,55 @@ class AsyncTranscribeClient:
         _response = await self._raw_client.get_transcription(
             transcription_id, filter_hebrew_word_format=filter_hebrew_word_format, request_options=request_options
         )
+        return _response.data
+
+    async def get_transcription_sefer(
+        self, transcription_id: uuid.UUID, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> TranscriptionSefer:
+        """
+        When a shiur is learned inside a sefer, get the text it goes through, matched to the transcript and the
+        recording. Every line has its Sefaria reference, and `edition` gives the license of the text.
+
+        Matching starts by itself when a transcription completes, usually takes a few minutes or less, and is included
+        in the price of the transcription. Poll while `status` is `processing`. If a completed transcription was
+        never checked, this request starts the check. See [Match a shiur to its sefer](/sefer-matching) for
+        licenses and limits.
+
+        Parameters
+        ----------
+        transcription_id : uuid.UUID
+            ID of the transcription. Use the ID returned from the Create Transcription endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TranscriptionSefer
+
+        Examples
+        --------
+        import asyncio
+        import uuid
+
+        from soferai import AsyncSoferAI
+
+        client = AsyncSoferAI(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.transcribe.get_transcription_sefer(
+                transcription_id=uuid.UUID(
+                    "d5e9c84f-c2b2-4bf4-b4b0-7ffd7a9ffc32",
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_transcription_sefer(transcription_id, request_options=request_options)
         return _response.data
 
     async def list_transcriptions(

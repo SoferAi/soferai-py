@@ -1,7 +1,7 @@
 {
   "repository": "SoferAi/app",
-  "commit": "5fc748647d77cea68437fb0daba7d952f62f551e",
-  "schema_sha256": "fc066b33fb0a6122c13d6ba6e65d3f8f867b5ff8c37a0b2eb1b8b7518722b737",
+  "commit": "b957dc2edc843b2c4fac6e12f825c47d6093cbd8",
+  "schema_sha256": "a0dca175c3873a0d4b4ad9e4d3cf50c5b639b1f9fa2f9e9cc8c0fbc117f93621",
   "ocr_modes": [
     "standard",
     "enhanced",

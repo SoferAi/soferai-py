@@ -20,6 +20,7 @@ from .types.transcription import Transcription
 from .types.transcription_id import TranscriptionId
 from .types.transcription_info import TranscriptionInfo
 from .types.transcription_request_info import TranscriptionRequestInfo
+from .types.transcription_sefer import TranscriptionSefer
 from .types.transcription_summary import TranscriptionSummary
 
 # this is used as the default value for optional parameters
@@ -266,6 +267,54 @@ class RawTranscribeClient:
                         ),
                     ),
                 )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_transcription_sefer(
+        self, transcription_id: uuid.UUID, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[TranscriptionSefer]:
+        """
+        When a shiur is learned inside a sefer, get the text it goes through, matched to the transcript and the
+        recording. Every line has its Sefaria reference, and `edition` gives the license of the text.
+
+        Matching starts by itself when a transcription completes, usually takes a few minutes or less, and is included
+        in the price of the transcription. Poll while `status` is `processing`. If a completed transcription was
+        never checked, this request starts the check. See [Match a shiur to its sefer](/sefer-matching) for
+        licenses and limits.
+
+        Parameters
+        ----------
+        transcription_id : uuid.UUID
+            ID of the transcription. Use the ID returned from the Create Transcription endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[TranscriptionSefer]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"v1/transcriptions/{jsonable_encoder(transcription_id)}/sefer",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    TranscriptionSefer,
+                    parse_obj_as(
+                        type_=TranscriptionSefer,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 404:
+                raise TranscriptionNotFound(headers=dict(_response.headers))
+            if _response.status_code == 401:
+                raise AuthenticationError(headers=dict(_response.headers))
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
@@ -560,6 +609,54 @@ class AsyncRawTranscribeClient:
                         ),
                     ),
                 )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_transcription_sefer(
+        self, transcription_id: uuid.UUID, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[TranscriptionSefer]:
+        """
+        When a shiur is learned inside a sefer, get the text it goes through, matched to the transcript and the
+        recording. Every line has its Sefaria reference, and `edition` gives the license of the text.
+
+        Matching starts by itself when a transcription completes, usually takes a few minutes or less, and is included
+        in the price of the transcription. Poll while `status` is `processing`. If a completed transcription was
+        never checked, this request starts the check. See [Match a shiur to its sefer](/sefer-matching) for
+        licenses and limits.
+
+        Parameters
+        ----------
+        transcription_id : uuid.UUID
+            ID of the transcription. Use the ID returned from the Create Transcription endpoint.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[TranscriptionSefer]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"v1/transcriptions/{jsonable_encoder(transcription_id)}/sefer",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    TranscriptionSefer,
+                    parse_obj_as(
+                        type_=TranscriptionSefer,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 404:
+                raise TranscriptionNotFound(headers=dict(_response.headers))
+            if _response.status_code == 401:
+                raise AuthenticationError(headers=dict(_response.headers))
             _response_json = _response.json()
         except JSONDecodeError:
             raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)

@@ -22,10 +22,10 @@ class BaseClientWrapper:
 
     def get_headers(self) -> typing.Dict[str, str]:
         headers: typing.Dict[str, str] = {
-            "User-Agent": "soferai/2.0.0",
+            "User-Agent": "soferai/2.1.0",
             "X-Fern-Language": "Python",
             "X-Fern-SDK-Name": "soferai",
-            "X-Fern-SDK-Version": "2.0.0",
+            "X-Fern-SDK-Version": "2.1.0",
             **(self.get_custom_headers() or {}),
         }
         api_key = self._get_api_key()
